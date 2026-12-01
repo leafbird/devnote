@@ -4,8 +4,8 @@
 
 # Site
 title: leafbird/devnote
-subtitle: ''
-description: ''
+subtitle: '개발하며 배운 것들의 기록'
+description: 'C# 고성능 서버와 액터 패턴, 터미널과 개발 환경, AI와 함께 하는 개발을 다루는 leafbird의 기술 블로그입니다.'
 keywords:
 author: leafbird
 language: ko
