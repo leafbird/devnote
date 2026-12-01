@@ -4,7 +4,7 @@ date: 2020-12-27 17:34:58
 tags: [c#, 고성능, 게임서버, Network, Socket, Pipeline]
 summary: "C# 게임서버의 System.IO.Pipeline 도입 후기. 복사 제거와 가변 버퍼는 좋았지만 소켓마다 대기하는 Task 탓에 10만 동접 테스트에서 성능이 떨어져 ZeroCopyBuffer를 직접 만들었다."
 ---
-{% asset_img 00.jpg %}
+{% asset_img 00.webp %}
 
 2018년에 네트워크 레이어 성능을 끌어올리기 위해 도입했던 System.IO.Pipeline을 간단히 소개하고, 도입 후기를 적어본다. 
 
@@ -84,7 +84,7 @@ task가 아무리 가볍다고 해도 네트워크 레이어에만 몇 만개의
 
 ## 의문 : Kestrel은 Pipeline 때문에 엄청 빨라졌는데?
 
-{% asset_img 02.png %}
+{% asset_img 02.webp %}
 
 (이미지 출처 : [stackoverflow.com](https://stackoverflow.com/questions/34440649/iis-vs-kestrel-performance-comparison))
 

@@ -9,7 +9,7 @@ tags:
 summary: "Actor 패턴 시리즈 2편. MMO 전투 시나리오로 Zone 단위 Coarse-grained와 Object 단위 Fine-grained Actor를 비교하고 멀티코어 활용, 일관성, 확장성의 장단점을 정리합니다."
 ---
 
-{% asset_img actor_mmo.png %}
+{% asset_img actor_mmo.webp %}
 
 ## 들어가며
 
@@ -32,7 +32,7 @@ MMO 서버는 동시성 프로그래밍의 극한을 보여주는 영역입니�
 - **복잡한 상태 공유** — 캐릭터, 몬스터, 아이템, 발사체가 서로 영향을 주고받음
 - **낮은 지연 요구** — 100ms의 지연도 플레이어 경험을 해침
 
-{% asset_img aion.png %}
+{% asset_img aion.webp %}
 <출처: [아이온](https://www.ncsoft.com/games/aion) 요새전. 이미지는 본 글의 내용과 직접적인 관련이 없습니다.>
 
 전통적인 lock 기반 접근은 이러한 규모에서 한계를 드러냅니다. 아주 간단하게, 캐릭터 a가 b를 한 대 때려볼까요?
@@ -87,7 +87,7 @@ Actor 패턴은 이 문제에 대한 우아한 해법을 제시합니다. 그런
 
 이런 특성을 고려하면, **Zone 전체를 하나의 Actor**로 만드는 접근이 자연스럽습니다.
 
-{% asset_img diagram_00.png %}
+{% asset_img diagram_00.webp %}
 
 ### 공격 처리 흐름
 
@@ -161,7 +161,7 @@ Zone 하나는 CPU 코어 하나만 사용합니다. 8코어 서버에서 8개 Z
 
 이번에는 트래픽 처리 능력을 증가시키기 위해, 더 자잘한 단위로 쪼개보겠습니다. 게임 내의 **각각의 오브젝트(캐릭터, 몬스터, 아이템 등)를 독립된 Actor**로 만드는 접근입니다.
 
-{% asset_img diagram_01.png %}
+{% asset_img diagram_01.webp %}
 
 ### 공격 처리 흐름
 

@@ -76,13 +76,13 @@ namespace Cs.Math
 
 문제는 스레드별로 tls의 상태가 서로 달라야 할 때 발생한다. 0번 스레드에는 tls에 "철수"가, 2번 스레드에는 "영희"가 적혀있어야 하고, 이를 사용해 스레드마다 다른 동작을 해야 하는 경우. 그런데 거기다 async/await를 이용한 비동기 프로그래밍을 함께 사용한 경우. 0번 철수 스레드가 코드 수행 도중 await 구문을 만나 task의 완료를 기다리고 있었지만, 대기가 풀렸을 때는 2번 스레드로 갈아타게 되면서 철수가 영희가 되버리는 경우다.
 
-{% asset_img 00.png %}
+{% asset_img 00.webp %}
 
 스레드별로 서로 다른 상태값을 사용해야 하는 예를 구승모 교수님의 [Dispatcher](https://github.com/zeliard/Dispatcher) 구현에서 찾아볼 수 있다. ([ThreadLocal.h](https://github.com/zeliard/Dispatcher/blob/master/JobDispatcher/ThreadLocal.h)) Dispatcher는 고성능 멀티스레드 로직 수행을 위한 Actor 패턴 구현체다. 스레드에 lock을 걸지 않으면서도 서로 다른 스레드간 간섭 없이 순차실행을 가능하게 하기 위해, 스레드는 현재 자신의 수행상태 일부를 tls에 기록해 두어야 한다. 
 
 친절한 ms 형들이 이런 경우를 위해 [AsyncLocal](https://docs.microsoft.com/ko-kr/dotnet/api/system.threading.asynclocal-1?view=net-5.0) 클래스도 미리 만들어 두었다. 생긴것도 서로 비슷해서  `ThreadLocal<T>` 를 사용했던 변수에 대신 `AsyncLocal<T>` 로 바꿔주면 위에서 말한 문제를 해결할 수 있다. 0번 스레드가 먼저 코드를 수행하다가 await 구문을 만나서 대기하고, 대기가 풀려날 때 2번 스레드로 변경이 되었더라도 `AsyncLocal<T>` 가 2번 스레드의 tls 값을 알아서 "영희" -> "철수"로 바꿔주는 것이다. 
 
-{% asset_img 02.png %}
+{% asset_img 02.webp %}
 
 
 

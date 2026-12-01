@@ -22,7 +22,7 @@ summary: "직접 만들어 npm에 공개한 hexo-design-cards 플러그인을 �
 
 <!--more-->
 
-{% asset_img npm-readme.png hexo-design-cards %}
+{% asset_img npm-readme.webp hexo-design-cards %}
 
 제 깃헙 repo에, 순수 javascript로만 작성된 첫 프로젝트가 되었습니다 :)
 
