@@ -72,12 +72,30 @@ function sizeFor(src) {
   return sizeCache.get(urlPath);
 }
 
+// A theme upgrade can change the markup these regexes expect; the filter then silently stops applying.
+const stats = { pages: 0, blockingPages: 0, sizedImages: 0 };
+
 hexo.extend.filter.register('before_generate', () => {
   assetFiles = null;
   sizeCache.clear();
+  stats.pages = 0;
+  stats.blockingPages = 0;
+  stats.sizedImages = 0;
+});
+
+// Pages render lazily while files are written, after every generate event, so check the counts on exit.
+hexo.extend.filter.register('before_exit', () => {
+  if (stats.pages === 0) return;
+  if (stats.blockingPages > 0) {
+    hexo.log.warn(`perf.js: ${stats.blockingPages} pages still load icon/font CSS render-blocking. Theme markup changed?`);
+  }
+  if (stats.sizedImages === 0 && hexo.model('PostAsset').length > 0) {
+    hexo.log.warn('perf.js: no <img> got width/height. Theme or asset_img markup changed?');
+  }
 });
 
 hexo.extend.filter.register('after_render:html', html => {
+  stats.pages++;
   let out = html.replace(rLink, (tag, href, rest) => {
     if (!ASYNC_CSS_HOSTS.some(host => href.includes(host))) return tag;
     return `<link rel="stylesheet" href="${href}"${rest} media="print" onload="this.media='all'"><noscript>${tag}</noscript>`;
@@ -94,8 +112,14 @@ hexo.extend.filter.register('after_render:html', html => {
     if (!/\s(width|height)=/.test(attrs)) extra += ` width="${size.width}" height="${size.height}"`;
     if (!/\sloading=/.test(attrs)) extra += first ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"';
     first = false;
+    stats.sizedImages++;
     return `<img${attrs.replace(/\s*\/$/, '')}${extra}>`;
   });
+
+  const blocking = out.replace(/<noscript>[\s\S]*?<\/noscript>/g, '').match(/<link\b[^>]*>/g) || [];
+  if (blocking.some(tag => /stylesheet/.test(tag) && !/media=/.test(tag) && ASYNC_CSS_HOSTS.some(h => tag.includes(h)))) {
+    stats.blockingPages++;
+  }
 
   if (out !== html) out = out.replace('</head>', '<style>img[width][height]{height:auto}</style></head>');
   return out;
