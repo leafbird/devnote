@@ -14,7 +14,7 @@
 
 
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous"></noscript>
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leafbird.github.io","root":"/devnote/","images":"/devnote/images","scheme":"Mist","darkmode":false,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"a11y-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"}}</script><script src="/devnote/js/config.js" defer></script>
 
@@ -74,13 +74,14 @@
 
 
 
-<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" /></noscript>
 
   <noscript>
     <link rel="stylesheet" href="/devnote/css/noscript.css">
   </noscript>
 <link rel="alternate" href="/devnote/rss2.xml" title="leafbird/devnote" type="application/rss+xml">
-</head>
+<style>img[width][height]{height:auto}</style></head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
   <div class="headband"></div>
@@ -248,7 +249,7 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><img src="/devnote/2026/02/18/openclaw%EC%97%90-PR%EC%97%86%EC%9D%B4-%EB%B2%84%EA%B7%B8%EC%A0%9C%EB%B3%B4%EB%A7%8C-%EC%98%AC%EB%A6%B0-%EC%8D%B0-%ED%91%BC%EB%8B%A4/issue_up.webp" class="">
+    <div class="post-body" itemprop="articleBody"><img src="/devnote/2026/02/18/openclaw%EC%97%90-PR%EC%97%86%EC%9D%B4-%EB%B2%84%EA%B7%B8%EC%A0%9C%EB%B3%B4%EB%A7%8C-%EC%98%AC%EB%A6%B0-%EC%8D%B0-%ED%91%BC%EB%8B%A4/issue_up.webp" class="" width="1536" height="1024" fetchpriority="high">
 
 <p>openclaw을 집에서 띄워 쓰고 있다가 밀린 업데이트를 여러 개 받았는데, 조금 있으니 대시보드가 제대로 동작하지 않았다. 권한이 없다는 오류가 찍히면서 API 호출이 줄줄이 실패하는 상황.</p>
 <p>설정을 잘못 건드렸나 싶어서 이것저것 확인해봤는데, 내 설정 문제는 아닌 것 같았다.</p>
@@ -262,7 +263,7 @@
 <p>정상 동작이 확인되자마자, AI가 먼저 물었다.<br><code>yes</code> 라고 대답 한 번만 하면 커밋 메시지 작성부터 PR 생성까지 알아서 해줄 기세였다. 근데… 뭔가 마음에 걸렸다.</p>
 <p>원인을 찾은 것도, 수정 방향을 잡은 것도 AI와 함께한 작업이었다. 물론 문제 상황을 설명하고 방향을 잡아준 건 나지만, 코드를 직접 읽고 파고든 건 솔직히 AI 비중이 컸다. 이걸 내 이름으로 PR을 보내는 게 맞나? 하는 생각이 들었다.</p>
 <p>그래서 PR 대신, 수정 방향까지 상세하게 적은 이슈만 등록해달라고 했다. 실제로 몇 시간 안에 메인테이너가 수정해서 바로 반영해줬다.</p>
-<img src="/devnote/2026/02/18/openclaw%EC%97%90-PR%EC%97%86%EC%9D%B4-%EB%B2%84%EA%B7%B8%EC%A0%9C%EB%B3%B4%EB%A7%8C-%EC%98%AC%EB%A6%B0-%EC%8D%B0-%ED%91%BC%EB%8B%A4/patch_note.png" class="">
+<img src="/devnote/2026/02/18/openclaw%EC%97%90-PR%EC%97%86%EC%9D%B4-%EB%B2%84%EA%B7%B8%EC%A0%9C%EB%B3%B4%EB%A7%8C-%EC%98%AC%EB%A6%B0-%EC%8D%B0-%ED%91%BC%EB%8B%A4/patch_note.png" class="" width="1092" height="328" loading="lazy" decoding="async">
 
 <h3 id="1년-반-만에-뒤집어진-세상"><a href="#1년-반-만에-뒤집어진-세상" class="headerlink" title="1년 반 만에 뒤집어진 세상"></a>1년 반 만에 뒤집어진 세상</h3><p>24년도에 hexo에 PR을 보냈을 때가 떠올랐다. 그때도 hexo 엔진을 직접 쓰다가 발견한 버그였는데, 상황이 꽤 달랐다.</p>
 <ul>

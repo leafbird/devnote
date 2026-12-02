@@ -14,7 +14,7 @@
 
 
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous"></noscript>
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leafbird.github.io","root":"/devnote/","images":"/devnote/images","scheme":"Mist","darkmode":false,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"a11y-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"}}</script><script src="/devnote/js/config.js" defer></script>
 
@@ -79,7 +79,8 @@
 
 
 
-<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" /></noscript>
 
   <noscript>
     <link rel="stylesheet" href="/devnote/css/noscript.css">
@@ -144,7 +145,7 @@
 }
 </style>
 <link rel="alternate" href="/devnote/rss2.xml" title="leafbird/devnote" type="application/rss+xml">
-</head>
+<style>img[width][height]{height:auto}</style></head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
   <div class="headband"></div>
@@ -321,7 +322,7 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><img src="/devnote/2026/03/08/from-prompt-to-harness/slide4_developer_evolution.webp" class="">
+    <div class="post-body" itemprop="articleBody"><img src="/devnote/2026/03/08/from-prompt-to-harness/slide4_developer_evolution.webp" class="" width="1376" height="768" fetchpriority="high">
 
 <p>프롬프트 엔지니어링, 컨텍스트 엔지니어링, 하네스 엔지니어링. AI를 활용한 개발이 어떻게 진화하고 있는지, 세 가지 키워드로 정리해봅니다.</p>
 <span id="more"></span>
@@ -341,7 +342,7 @@
 
 <div class="dc-banner" style="background:#283618"><h2 id="1-프롬프트-엔지니어링-ai에게-잘-물어보는-기술">1. 프롬프트 엔지니어링 — AI에게 잘 물어보는 기술</h2></div>
 
-<img src="/devnote/2026/03/08/from-prompt-to-harness/slide1_prompt_engineering.webp" class="">
+<img src="/devnote/2026/03/08/from-prompt-to-harness/slide1_prompt_engineering.webp" class="" width="1376" height="768" loading="lazy" decoding="async">
 
 <p><strong>프롬프트 엔지니어링</strong>은 AI 모델에 입력하는 자연어 지시(프롬프트)를 정교하게 설계하는 것입니다. 같은 모델이라도 질문을 어떻게 하느냐에 따라 결과가 극적으로 달라지거든요.</p>
 <div class="dc-alert" style="background:rgba(96,108,56,0.08);border-color:#606c38"><h4 style="color:#606c38">⚠️ ❌ 대충 시키기</h4><div><p><em>“이거 고쳐줘”</em> → AI가 뭘 고쳐야 하는지 모릅니다. 엉뚱한 곳을 건드리기 일쑤예요.</p>
@@ -384,7 +385,7 @@
 <p>비유하자면, 아무리 똑똑한 신입에게 한 줄짜리 업무 지시만 주는 것과 같습니다. “질문을 잘 하는 것”만으로는 부족했어요. AI가 “알아야 할 것”을 체계적으로 알려줄 방법이 필요했습니다.</p>
 <div class="dc-banner" style="background:#283618"><h2 id="2-컨텍스트-엔지니어링-ai에게-맥락을-주는-기술">2. 컨텍스트 엔지니어링 — AI에게 맥락을 주는 기술</h2></div>
 
-<img src="/devnote/2026/03/08/from-prompt-to-harness/slide2_context_engineering.webp" class="">
+<img src="/devnote/2026/03/08/from-prompt-to-harness/slide2_context_engineering.webp" class="" width="1376" height="768" loading="lazy" decoding="async">
 
 <p>2025년, MIT Technology Review는 이런 제목의 기사를 냈습니다: <em>“From vibe coding to context engineering”</em>. 느슨한 vibe coding이 <strong>컨텍스트를 체계적으로 관리하는 방식</strong>으로 전환되고 있다는 거였어요.</p>
 <p><strong>컨텍스트 엔지니어링</strong>은 프롬프트를 넘어서, AI가 참조해야 할 <strong>모든 맥락</strong> — 문서, 코드, 히스토리, 규칙 — 을 체계적으로 관리하는 것입니다.</p>
@@ -414,7 +415,7 @@
 <p>비유를 바꿔보면, 맥락 없는 AI는 <strong>첫날 출근한 신입</strong>이고, 맥락이 풍부한 AI는 <strong>3년차 팀원</strong>입니다. 차이는 능력이 아니라 정보예요.</p>
 <div class="dc-banner" style="background:#283618"><h2 id="3-하네스-엔지니어링-ai가-일하는-환경을-설계하는-기술">3. 하네스 엔지니어링 — AI가 일하는 환경을 설계하는 기술</h2></div>
 
-<img src="/devnote/2026/03/08/from-prompt-to-harness/slide3_harness_engineering.webp" class="">
+<img src="/devnote/2026/03/08/from-prompt-to-harness/slide3_harness_engineering.webp" class="" width="1376" height="768" loading="lazy" decoding="async">
 
 <p>2026년 2월, OpenAI Codex 팀이 흥미로운 실험 결과를 발표했습니다.</p>
 <ul>
@@ -471,7 +472,7 @@
 </div></div>
 </div>
 
-<h3 id="Google-Antigravity-—-하네스가-IDE에-녹아들다"><a href="#Google-Antigravity-—-하네스가-IDE에-녹아들다" class="headerlink" title="Google Antigravity — 하네스가 IDE에 녹아들다"></a>Google Antigravity — 하네스가 IDE에 녹아들다</h3><img src="/devnote/2026/03/08/from-prompt-to-harness/antigravity.png" class="" title="Google Antigravity">
+<h3 id="Google-Antigravity-—-하네스가-IDE에-녹아들다"><a href="#Google-Antigravity-—-하네스가-IDE에-녹아들다" class="headerlink" title="Google Antigravity — 하네스가 IDE에 녹아들다"></a>Google Antigravity — 하네스가 IDE에 녹아들다</h3><img src="/devnote/2026/03/08/from-prompt-to-harness/antigravity.png" class="" title="Google Antigravity" width="1280" height="181" loading="lazy" decoding="async">
 
 <p>흥미로운 건, 이런 하네스의 개념이 개발자가 직접 구축하는 것을 넘어 <strong>도구 자체에 내장되는 방향</strong>으로도 진화하고 있다는 점입니다.</p>
 <p>대표적인 사례가 <a target="_blank" rel="noopener" href="https://antigravity.google/">Google Antigravity</a>예요. 2025년 11월 Gemini 3와 함께 발표된 “에이전트 퍼스트 IDE”인데, 기존 IDE와 접근이 근본적으로 다릅니다.</p>
@@ -507,7 +508,7 @@
 
 <div class="dc-banner" style="background:#283618"><h2 id="세-가지는-레이어다">세 가지는 레이어다</h2></div>
 
-<img src="/devnote/2026/03/08/from-prompt-to-harness/slide4_developer_evolution.webp" class="">
+<img src="/devnote/2026/03/08/from-prompt-to-harness/slide4_developer_evolution.webp" class="" width="1376" height="768" loading="lazy" decoding="async">
 
 <p>여기서 중요한 점이 있습니다. 프롬프트 엔지니어링이 “구식”이 된 게 아니에요. 컨텍스트 엔지니어링이 프롬프트를 대체한 것도 아닙니다.</p>
 <p><strong>세 가지는 누적되는 레이어입니다.</strong></p>

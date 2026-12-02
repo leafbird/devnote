@@ -14,7 +14,7 @@
 
 
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous"></noscript>
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leafbird.github.io","root":"/devnote/","images":"/devnote/images","scheme":"Mist","darkmode":false,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"a11y-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"}}</script><script src="/devnote/js/config.js" defer></script>
 
@@ -77,13 +77,14 @@
 
 
 
-<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" /></noscript>
 
   <noscript>
     <link rel="stylesheet" href="/devnote/css/noscript.css">
   </noscript>
 <link rel="alternate" href="/devnote/rss2.xml" title="leafbird/devnote" type="application/rss+xml">
-</head>
+<style>img[width][height]{height:auto}</style></head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
   <div class="headband"></div>
@@ -251,7 +252,7 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><img src="/devnote/2026/01/27/Applying-the-Actor-Pattern-to-MMO-Servers/actor_mmo.webp" class="">
+    <div class="post-body" itemprop="articleBody"><img src="/devnote/2026/01/27/Applying-the-Actor-Pattern-to-MMO-Servers/actor_mmo.webp" class="" width="1536" height="1024" fetchpriority="high">
 
 <h2 id="들어가며"><a href="#들어가며" class="headerlink" title="들어가며"></a>들어가며</h2><p>지난 글(<a href="/devnote/2026/01/21/Understanding-the-Actor-Pattern/" title="Prologue - Understanding the Actor Pattern">링크</a>)에서는 POSA 2의 동시성 패턴들 — Reactor, Proactor, Actor — 을 간단하게 소개하고 살펴보았습니다. 이론적 배경을 이해했으니, 이제 실전으로 넘어갈 차례입니다.</p>
 <blockquote>
@@ -267,7 +268,7 @@
 <li><strong>복잡한 상태 공유</strong> — 캐릭터, 몬스터, 아이템, 발사체가 서로 영향을 주고받음</li>
 <li><strong>낮은 지연 요구</strong> — 100ms의 지연도 플레이어 경험을 해침</li>
 </ul>
-<img src="/devnote/2026/01/27/Applying-the-Actor-Pattern-to-MMO-Servers/aion.webp" class="">
+<img src="/devnote/2026/01/27/Applying-the-Actor-Pattern-to-MMO-Servers/aion.webp" class="" width="1600" height="848" loading="lazy" decoding="async">
 <p>&lt;출처: <a target="_blank" rel="noopener" href="https://www.ncsoft.com/games/aion">아이온</a> 요새전. 이미지는 본 글의 내용과 직접적인 관련이 없습니다.&gt;</p>
 <p>전통적인 lock 기반 접근은 이러한 규모에서 한계를 드러냅니다. 아주 간단하게, 캐릭터 a가 b를 한 대 때려볼까요?</p>
 <figure class="highlight csharp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 전통적인 lock 기반 접근</span></span><br><span class="line"><span class="keyword">lock</span> (zone.Lock)</span><br><span class="line">&#123;</span><br><span class="line">    <span class="keyword">lock</span> (characterA.Lock)</span><br><span class="line">    &#123;</span><br><span class="line">        <span class="keyword">lock</span> (characterB.Lock)</span><br><span class="line">        &#123;</span><br><span class="line">            <span class="comment">// 데드락 위험, 성능 저하</span></span><br><span class="line">            characterA.Attack(characterB);</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
@@ -293,7 +294,7 @@
 <h2 id="접근-1-Coarse-grained-—-Zone-단위-Actor"><a href="#접근-1-Coarse-grained-—-Zone-단위-Actor" class="headerlink" title="접근 1: Coarse-grained — Zone 단위 Actor"></a>접근 1: Coarse-grained — Zone 단위 Actor</h2><h3 id="Zone이란"><a href="#Zone이란" class="headerlink" title="Zone이란?"></a>Zone이란?</h3><p>캐릭터가 존재하는 가상의 공간(World)은 완전하게 무한할 수는 없기 때문에, 보통은 논리적 &amp; 물리적 한계를 고려한 일정 단위로 분리하고 다시 이어붙여서 만들어집니다. 이 단위는 여러가지 이름으로 불립니다. 채널이라 부르기도 하고, Zone이라 부르기도 합니다. 이 글에서는 Zone이라고 지칭하겠습니다.</p>
 <p>대부분의 게임 내 상호작용은 같은 Zone 안에서 이루어집니다. 캐릭터끼리 전투하고, 아이템을 줍고, 몬스터를 사냥하는 일은 모두 하나의 Zone 내에서 발생합니다. 반면 서로 다른 Zone 간에는 상호작용이 거의 없습니다. 기껏해야 Zone 이동(텔레포트, 포탈) 정도입니다.</p>
 <p>이런 특성을 고려하면, <strong>Zone 전체를 하나의 Actor</strong>로 만드는 접근이 자연스럽습니다.</p>
-<img src="/devnote/2026/01/27/Applying-the-Actor-Pattern-to-MMO-Servers/diagram_00.webp" class="">
+<img src="/devnote/2026/01/27/Applying-the-Actor-Pattern-to-MMO-Servers/diagram_00.webp" class="" width="701" height="579" loading="lazy" decoding="async">
 
 <h3 id="공격-처리-흐름"><a href="#공격-처리-흐름" class="headerlink" title="공격 처리 흐름"></a>공격 처리 흐름</h3><figure class="highlight csharp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// Zone Actor 내부</span></span><br><span class="line">zoneActor.Post(() =&gt;</span><br><span class="line">&#123;</span><br><span class="line">    <span class="keyword">var</span> attacker = _characters[attackerId];</span><br><span class="line">    <span class="keyword">var</span> target = _characters[targetId];</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 모든 처리가 동기적으로, 같은 컨텍스트에서</span></span><br><span class="line">    <span class="keyword">if</span> (attacker.CanAttack())</span><br><span class="line">    &#123;</span><br><span class="line">        <span class="keyword">var</span> damage = attacker.CalculateDamage();</span><br><span class="line">        target.TakeDamage(damage);</span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span> (target.IsDead)</span><br><span class="line">        &#123;</span><br><span class="line">            <span class="keyword">var</span> loot = target.DropLoot();</span><br><span class="line">            _items.Add(loot);</span><br><span class="line">            attacker.GainExp(target.ExpValue);</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        <span class="comment">// 주변 캐릭터에게 브로드캐스트도 즉시 처리</span></span><br><span class="line">        BroadcastToNearby(attacker.Position, <span class="keyword">new</span> CombatEffect(...));</span><br><span class="line">    &#125;</span><br><span class="line">&#125;);</span><br></pre></td></tr></table></figure>
 
@@ -313,7 +314,7 @@
 <p>서버를 증설해도 Zone 단위로만 분산되므로, Zone 내부의 부하를 분산할 방법이 없습니다. 결국 단일 Zone에 많은 유저가 몰리지 않도록 게임 디자인을 조정하거나, Zone에 입장 가능한 최대 유저 수를 제한해야 합니다.</p>
 <hr>
 <h2 id="접근-2-Fine-grained-—-Object-단위-Actor"><a href="#접근-2-Fine-grained-—-Object-단위-Actor" class="headerlink" title="접근 2: Fine-grained — Object 단위 Actor"></a>접근 2: Fine-grained — Object 단위 Actor</h2><p>이번에는 트래픽 처리 능력을 증가시키기 위해, 더 자잘한 단위로 쪼개보겠습니다. 게임 내의 <strong>각각의 오브젝트(캐릭터, 몬스터, 아이템 등)를 독립된 Actor</strong>로 만드는 접근입니다.</p>
-<img src="/devnote/2026/01/27/Applying-the-Actor-Pattern-to-MMO-Servers/diagram_01.webp" class="">
+<img src="/devnote/2026/01/27/Applying-the-Actor-Pattern-to-MMO-Servers/diagram_01.webp" class="" width="582" height="436" loading="lazy" decoding="async">
 
 <h3 id="공격-처리-흐름-1"><a href="#공격-처리-흐름-1" class="headerlink" title="공격 처리 흐름"></a>공격 처리 흐름</h3><figure class="highlight csharp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// Character A Actor</span></span><br><span class="line">attackerActor.Post(() =&gt;</span><br><span class="line">&#123;</span><br><span class="line">    <span class="keyword">if</span> (!CanAttack()) <span class="keyword">return</span>;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">var</span> damage = CalculateDamage();</span><br><span class="line"></span><br><span class="line">    <span class="comment">// B에게 lambda 전송 (비동기)</span></span><br><span class="line">    targetActor.Post(() =&gt;</span><br><span class="line">    &#123;</span><br><span class="line">        TakeDamage(damage);</span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span> (IsDead)</span><br><span class="line">        &#123;</span><br><span class="line">            <span class="comment">// 아이템 Actor 생성</span></span><br><span class="line">            <span class="keyword">var</span> lootActor = SpawnItemActor(DropLoot());</span><br><span class="line"></span><br><span class="line">            <span class="comment">// A에게 경험치 부여</span></span><br><span class="line">            attackerActor.Post(() =&gt; GainExp(expValue));</span><br><span class="line"></span><br><span class="line">            <span class="comment">// Zone에게 사망 알림</span></span><br><span class="line">            zoneActor.Post(() =&gt; OnCharacterDeath(characterId));</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;);</span><br><span class="line">&#125;);</span><br></pre></td></tr></table></figure>
 
@@ -391,8 +392,8 @@
           <div class="post-tags">
               <a href="/devnote/tags/actor/" rel="tag"># actor</a>
               <a href="/devnote/tags/multithread/" rel="tag"># multithread</a>
-              <a href="/devnote/tags/gameserver/" rel="tag"># gameserver</a>
               <a href="/devnote/tags/mmo/" rel="tag"># mmo</a>
+              <a href="/devnote/tags/gameserver/" rel="tag"># gameserver</a>
           </div>
 
         

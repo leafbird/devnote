@@ -14,7 +14,7 @@
 
 
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous"></noscript>
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leafbird.github.io","root":"/devnote/","images":"/devnote/images","scheme":"Mist","darkmode":false,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"a11y-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"}}</script><script src="/devnote/js/config.js" defer></script>
 
@@ -79,13 +79,14 @@
 
 
 
-<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" /></noscript>
 
   <noscript>
     <link rel="stylesheet" href="/devnote/css/noscript.css">
   </noscript>
 <link rel="alternate" href="/devnote/rss2.xml" title="leafbird/devnote" type="application/rss+xml">
-</head>
+<style>img[width][height]{height:auto}</style></head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
   <div class="headband"></div>
@@ -253,7 +254,7 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><img src="/devnote/2026/01/29/Implementing-Lightweight-Actor-in-CSharp-Part1/header.webp" class="">
+    <div class="post-body" itemprop="articleBody"><img src="/devnote/2026/01/29/Implementing-Lightweight-Actor-in-CSharp-Part1/header.webp" class="" width="1600" height="1066" fetchpriority="high">
 
 <h2 id="들어가며"><a href="#들어가며" class="headerlink" title="들어가며"></a>들어가며</h2><p>지난 글(<a href="/devnote/2026/01/27/Applying-the-Actor-Pattern-to-MMO-Servers/" title="Applying the Actor Pattern to MMO Servers">링크</a>)에서는 Actor 패턴을 MMO 서버에 적용할 때의 두 가지 접근 방식 — Zone 단위의 Coarse-grained 방식과 Object 단위의 Fine-grained 방식 — 을 비교해 보았습니다.</p>
 <p>이제 드디어 실제 코드를 살펴볼 차례입니다. 이번 글에서는 현재 프로젝트에서 사용 중인 <strong>경량 Actor 구현체</strong>의 핵심 구조를 소개합니다. 주로 스레드가 어떻게 운용되는지, 그리고 c#의 비동기 메서드(async&#x2F;await)로 인해 끊겼다 이어지는 스레드 흐름을 어떻게 다루는지에 대해 적어보겠습니다. 다음 주제들을 하나씩 다뤄볼게요. </p>
@@ -352,11 +353,11 @@
 <hr>
 <h2 id="고전적-스레드-모델-vs-Symmetric-모델"><a href="#고전적-스레드-모델-vs-Symmetric-모델" class="headerlink" title="고전적 스레드 모델 vs Symmetric 모델"></a>고전적 스레드 모델 vs Symmetric 모델</h2><p>코드로 들어가기 전에, 먼저 스레드 운용 방식에 대한 배경을 짚고 넘어가겠습니다.</p>
 <h3 id="Role-based-Threading-고전적-방식"><a href="#Role-based-Threading-고전적-방식" class="headerlink" title="Role-based Threading (고전적 방식)"></a>Role-based Threading (고전적 방식)</h3><p>전통적인 게임 서버에서는 스레드에 <strong>역할(Role)</strong> 을 부여하는 방식이 흔합니다.</p>
-<p><img src="/devnote/2026/01/29/Implementing-Lightweight-Actor-in-CSharp-Part1/thread_00.png"></p>
+<p><img src="/devnote/2026/01/29/Implementing-Lightweight-Actor-in-CSharp-Part1/thread_00.png" width="2241" height="684" loading="lazy" decoding="async"></p>
 <p>이 방식은 직관적이고 이해하기 쉽습니다. 네트워크 패킷은 I&#x2F;O 스레드가, 게임 로직은 로직 스레드가, DB 쿼리는 DB 스레드가 담당합니다. 각 스레드가 자기 일만 하면 됩니다.</p>
 <p>하지만 문제가 있습니다. <strong>부하가 불균형</strong>할 때 비효율이 발생합니다. 로직이 폭주하는 상황에서 I&#x2F;O 스레드는 놀고 있을 수 있고, 반대의 경우도 마찬가지입니다.</p>
 <h3 id="Symmetric-Threading-Actor-방식"><a href="#Symmetric-Threading-Actor-방식" class="headerlink" title="Symmetric Threading (Actor 방식)"></a>Symmetric Threading (Actor 방식)</h3><p>Actor 모델에서는 다른 접근을 취합니다. 스레드에 역할을 부여하지 않고, <strong>모든 스레드가 모든 종류의 일을 처리</strong>합니다.</p>
-<p><img src="/devnote/2026/01/29/Implementing-Lightweight-Actor-in-CSharp-Part1/thread_01.png"></p>
+<p><img src="/devnote/2026/01/29/Implementing-Lightweight-Actor-in-CSharp-Part1/thread_01.png" width="2243" height="1063" loading="lazy" decoding="async"></p>
 <p>“일을 스레드에 배정”하는 것이 아니라, “일을 큐에 넣으면 아무 스레드나 가져가서 처리”하는 방식입니다. 이렇게 하면 <strong>모든 코어를 균등하게 활용</strong>할 수 있습니다. 한쪽이 바쁠 때 놀고 있는 스레드가 없습니다.</p>
 <p>이렇게 서로간에 affinity가 없는 워커와 잡을 어떻게 연결할 것인가.<br>누가 어떤 일을 하게 할 것인가.<br>얼마나 가볍고(lock-free) 간결하게(simplicity) 스케줄링할 것인가.</p>
 <p>아쉽게도 전체 코드를 공개하긴 어렵지만 맥락을 이해할 수 있는 적절한 단계의 코드들과 함께 차례대로 살펴보겠습니다.</p>
@@ -390,7 +391,7 @@
 </ol>
 <p>이 로직의 핵심은 Post() 메서드를 처리중인 스레드의 입장에서, <strong>“큐의 맨 앞에 메시지를 넣은 것이 내가 맞는지”</strong> 확인하는 것입니다. <code>incremented == 1</code>이면 내가 방금 넣은 메시지가 큐의 첫 번째이므로, 실행을 시작해야 합니다.</p>
 <p><code>Post()</code> 메서드를 처리중인 스레드를 <code>나</code>라고 표현하고 순서도를 그려보면 다음과 같습니다. 개념을 이해할 때에도 스레드의 입장에서 따라가보는 것이 좀 더 쉽습니다.</p>
-<p><img src="/devnote/2026/01/29/Implementing-Lightweight-Actor-in-CSharp-Part1/flowchart_post.png"></p>
+<p><img src="/devnote/2026/01/29/Implementing-Lightweight-Actor-in-CSharp-Part1/flowchart_post.png" width="577" height="422" loading="lazy" decoding="async"></p>
 <hr>
 <h2 id="Starvation-방지-readyQueue"><a href="#Starvation-방지-readyQueue" class="headerlink" title="Starvation 방지: readyQueue"></a>Starvation 방지: readyQueue</h2><p><code>readyQueue</code>의 존재 이유를 좀 더 자세히 살펴보겠습니다.</p>
 <h3 id="문제-상황"><a href="#문제-상황" class="headerlink" title="문제 상황"></a>문제 상황</h3><p>Actor A의 메시지를 처리하는 도중에, 처리 로직이 Actor B에게 메시지를 보낸다고 가정해 봅시다.</p>
@@ -405,7 +406,7 @@
 
 <p><code>Execute()</code>는 단순히 자신의 메시지만 처리하고 끝나는 것이 아닙니다. 처리가 끝나면 <code>readyQueue</code>에서 대기 중인 다른 dispatcher를 꺼내서 연속으로 처리합니다. 그래야 스레드를 할당받지 못하는 Actor가 없이 모든 메세지들을 소화할 수 있게 됩니다.</p>
 <p>또한 스레드의 불필요한 반환을 줄이는 역할도 합니다. 작업을 마친 스레드가 ThreadPool로 돌아갔다가 다시 깨어나는 과정에는 비용이 듭니다. <code>readyQueue</code>에 처리할 dispatcher가 남아있다면 스레드를 바로 반환하지 않고 연속으로 처리하여, 이런 왕복 비용을 줄입니다. OS의 타임 슬라이스 만료로 인한 컨텍스트 스위칭은 피할 수 없지만, 그 외에 우리 코드에서 발생시키는 부가적인 스위칭 비용은 최소화합니다.</p>
-<p><img src="/devnote/2026/01/29/Implementing-Lightweight-Actor-in-CSharp-Part1/flowchart_execute.png"></p>
+<p><img src="/devnote/2026/01/29/Implementing-Lightweight-Actor-in-CSharp-Part1/flowchart_execute.png" width="506" height="500" loading="lazy" decoding="async"></p>
 <p>여기까지. 스레드가 어떤 식으로 자기 할 일을 찾게 되는지 조금 전달이 되었나요? 이제 우리는 충분히 가볍고 빠르면서 문제없이 동작하는 스레드 스케줄링 방식을 알아보았습니다.</p>
 <hr>
 <h2 id="동기-비동기-메시지-분리"><a href="#동기-비동기-메시지-분리" class="headerlink" title="동기&#x2F;비동기 메시지 분리"></a>동기&#x2F;비동기 메시지 분리</h2><p>마지막으로, 동기 메시지와 비동기 메시지의 분리에 대해 살펴보겠습니다.<br>포스팅의 길이상 여기에서 한 번 끊어갈까, 생각도 했습니다만… 스레드 운용 측면에서 c#의 await 분절 이후 처리까지 같이 이야기 되어야 온전한 세트가 됩니다. 글이 조금 길어지지만 조금만 더 따라가 봅시다.</p>
@@ -431,7 +432,7 @@
 <figure class="highlight csharp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// class JobDispatcher의 멤버 메서드입니다.</span></span><br><span class="line"><span class="function"><span class="keyword">private</span> <span class="keyword">void</span> <span class="title">InvokeMessages</span>()</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="keyword">while</span> (<span class="literal">true</span>)</span><br><span class="line">    &#123;</span><br><span class="line">        <span class="keyword">this</span>.jobQueue.TryPeek(<span class="keyword">out</span> IMessage message);</span><br><span class="line"></span><br><span class="line">        <span class="keyword">this</span>.pending = message;</span><br><span class="line">        message.Execute();</span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span> (!message.Continuable)</span><br><span class="line">        &#123;</span><br><span class="line">            <span class="comment">// 비동기 메시지: await 완료 대기</span></span><br><span class="line">            <span class="keyword">return</span>;</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        <span class="comment">// 동기 메시지: 바로 다음으로</span></span><br><span class="line">        <span class="keyword">this</span>.jobQueue.TryDequeue(<span class="keyword">out</span> _);</span><br><span class="line">        <span class="keyword">this</span>.pending = <span class="literal">null</span>;</span><br><span class="line"></span><br><span class="line">        <span class="built_in">int</span> decremented = Interlocked.Decrement(<span class="keyword">ref</span> <span class="keyword">this</span>.jobCount);</span><br><span class="line">        <span class="keyword">if</span> (decremented == <span class="number">0</span>)</span><br><span class="line">            <span class="keyword">return</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <p>메세지를 하나씩 꺼내서 처리할 때 비동기 메시지라면, <code>IMessage.Execute()</code> 호출 후 다음 메세지를 꺼내지 않고 바로 리턴합니다. 멤버변수 <code>this.pending</code>에 지금 처리중인 메시지의 참조를 기억해 두었습니다. 나중에 처리중인 메시지 내부의 <code>await</code>가 완료되어 <code>JobDispatcher.ContinueAfterAwait()</code>가 호출되면 그때 <code>this.pending</code>을 정리하고 다음 메시지 처리를 재개합니다.</p>
-<p><img src="/devnote/2026/01/29/Implementing-Lightweight-Actor-in-CSharp-Part1/flowchart_invokemessages.png"></p>
+<p><img src="/devnote/2026/01/29/Implementing-Lightweight-Actor-in-CSharp-Part1/flowchart_invokemessages.png" width="378" height="750" loading="lazy" decoding="async"></p>
 <hr>
 <h2 id="마치며"><a href="#마치며" class="headerlink" title="마치며"></a>마치며</h2><p>지금까지 경량 Actor 구현체의 핵심 구조를 살펴보았습니다. 이번 글은 여러가지 주제를 언급하는 대신 가장 기본이라 할만한 스레드의 흐름을 위주로 정리했습니다. 이렇게만 해도 내용이 제법 적지 않네요. 좀 더 소개하고 싶은 구현상의 이슈들은 분량 조절의 실패로 인해… 다음 포스팅에서 정리 해보겠습니다.</p>
 <p><strong>핵심 정리:</strong></p>
@@ -461,8 +462,8 @@
           <div class="post-tags">
               <a href="/devnote/tags/actor/" rel="tag"># actor</a>
               <a href="/devnote/tags/multithread/" rel="tag"># multithread</a>
-              <a href="/devnote/tags/csharp/" rel="tag"># csharp</a>
               <a href="/devnote/tags/gameserver/" rel="tag"># gameserver</a>
+              <a href="/devnote/tags/csharp/" rel="tag"># csharp</a>
           </div>
 
         

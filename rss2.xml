@@ -126,9 +126,9 @@
       
       <category domain="https://leafbird.github.io/devnote/tags/multithread/">multithread</category>
       
-      <category domain="https://leafbird.github.io/devnote/tags/csharp/">csharp</category>
-      
       <category domain="https://leafbird.github.io/devnote/tags/gameserver/">gameserver</category>
+      
+      <category domain="https://leafbird.github.io/devnote/tags/csharp/">csharp</category>
       
       
       <comments>https://leafbird.github.io/devnote/2026/01/29/Implementing-Lightweight-Actor-in-CSharp-Part1/#disqus_thread</comments>
@@ -159,9 +159,9 @@
       
       <category domain="https://leafbird.github.io/devnote/tags/multithread/">multithread</category>
       
-      <category domain="https://leafbird.github.io/devnote/tags/gameserver/">gameserver</category>
-      
       <category domain="https://leafbird.github.io/devnote/tags/mmo/">mmo</category>
+      
+      <category domain="https://leafbird.github.io/devnote/tags/gameserver/">gameserver</category>
       
       
       <comments>https://leafbird.github.io/devnote/2026/01/27/Applying-the-Actor-Pattern-to-MMO-Servers/#disqus_thread</comments>
@@ -239,9 +239,9 @@
       
       <category domain="https://leafbird.github.io/devnote/tags/terminal/">terminal</category>
       
-      <category domain="https://leafbird.github.io/devnote/tags/zsh/">zsh</category>
-      
       <category domain="https://leafbird.github.io/devnote/tags/powershell/">powershell</category>
+      
+      <category domain="https://leafbird.github.io/devnote/tags/zsh/">zsh</category>
       
       <category domain="https://leafbird.github.io/devnote/tags/neovim/">neovim</category>
       

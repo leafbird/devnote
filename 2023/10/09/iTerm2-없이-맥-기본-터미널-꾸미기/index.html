@@ -14,7 +14,7 @@
 
 
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous"></noscript>
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leafbird.github.io","root":"/devnote/","images":"/devnote/images","scheme":"Mist","darkmode":false,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"a11y-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"}}</script><script src="/devnote/js/config.js" defer></script>
 
@@ -78,13 +78,14 @@
 
 
 
-<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" /></noscript>
 
   <noscript>
     <link rel="stylesheet" href="/devnote/css/noscript.css">
   </noscript>
 <link rel="alternate" href="/devnote/rss2.xml" title="leafbird/devnote" type="application/rss+xml">
-</head>
+<style>img[width][height]{height:auto}</style></head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
   <div class="headband"></div>
@@ -252,7 +253,7 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><img src="/devnote/2023/10/09/iTerm2-%EC%97%86%EC%9D%B4-%EB%A7%A5-%EA%B8%B0%EB%B3%B8-%ED%84%B0%EB%AF%B8%EB%84%90-%EA%BE%B8%EB%AF%B8%EA%B8%B0/mac_terminal.webp" class="">
+    <div class="post-body" itemprop="articleBody"><img src="/devnote/2023/10/09/iTerm2-%EC%97%86%EC%9D%B4-%EB%A7%A5-%EA%B8%B0%EB%B3%B8-%ED%84%B0%EB%AF%B8%EB%84%90-%EA%BE%B8%EB%AF%B8%EA%B8%B0/mac_terminal.webp" class="" width="1304" height="1022" fetchpriority="high">
 
 <p>아,<br>사람들이 왜 터미널을 예쁘게 꾸미는지 이제야 알았다.<br>코딩 뽕이 막 차오르네. 뭐라도 막 만들고 싶어진다.</p>
 <span id="more"></span>
@@ -265,7 +266,7 @@
 <p>본 포스팅에 기술할 변경 내용을 반영한 거의 모든 설정 파일은 <a target="_blank" rel="noopener" href="https://github.com/leafbird/dotfiles.git">dotfiles</a>에 백업해 두었다.<br>거의 모든이라 함은.. <code>Hack</code> 폰트 설치 같은 것은 설정 파일 반영만으로 어려우니, 재설정이 필요할 때 이 부분은 별도 진행 해야 한다.</p>
 <h3 id="oh-my-zsh의-테마-변경"><a href="#oh-my-zsh의-테마-변경" class="headerlink" title="oh-my-zsh의 테마 변경"></a>oh-my-zsh의 테마 변경</h3><p>두 글 다 테마로 <code>agnoster</code>를 사용한다. 다른 포스팅에서도 이 테마가 자주 언급되는 걸 보니 꽤나 인기 테마인듯 하다. 하지만 git 상태 알려주는 부분 폰트가 깨지기 때문에 <a target="_blank" rel="noopener" href="https://sourcefoundry.org/hack/">Hack</a> 폰트를 따로 설치해 주어야 한다.</p>
 <h3 id="터미널-컬러-테마-변경"><a href="#터미널-컬러-테마-변경" class="headerlink" title="터미널 컬러 테마 변경"></a>터미널 컬러 테마 변경</h3><p>터미널의 color theme를 <a target="_blank" rel="noopener" href="https://github.com/sindresorhus/terminal-snazzy">snazzy</a>로 변경해준다. 터미널의 윈도우 사이즈도 같이 바뀌니까 적당히 조절해주고, 모니터 크기에 맞춰 폰트 사이즈도 조절한다 (나는 맥미니와 맥북의 폰트 사이즈를 다르게 설정해둠.) 한가지 중요한 점이 커서 모양인데, 터미널에서 사각박스 모양의 커서를 사용해야 vim에서 normal&#x2F;insert 모드 인식이 쉽기 때문에 이 설정을 다시 사각박스로 되돌려준다. </p>
-<img src="/devnote/2023/10/09/iTerm2-%EC%97%86%EC%9D%B4-%EB%A7%A5-%EA%B8%B0%EB%B3%B8-%ED%84%B0%EB%AF%B8%EB%84%90-%EA%BE%B8%EB%AF%B8%EA%B8%B0/cursor_setting.png" class="">
+<img src="/devnote/2023/10/09/iTerm2-%EC%97%86%EC%9D%B4-%EB%A7%A5-%EA%B8%B0%EB%B3%B8-%ED%84%B0%EB%AF%B8%EB%84%90-%EA%BE%B8%EB%AF%B8%EA%B8%B0/cursor_setting.png" class="" width="226" height="222" loading="lazy" decoding="async">
 
 <h3 id="zsh-플러그인-설치"><a href="#zsh-플러그인-설치" class="headerlink" title="zsh 플러그인 설치"></a>zsh 플러그인 설치</h3><p>나중엔 다른 걸 더 쓰게 될지 모르겠지만 지금은 우선 <code>zsh-syntax-highlighting</code>만 설치.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">brew install zsh-syntax-highlighting</span><br></pre></td></tr></table></figure>
@@ -274,9 +275,9 @@
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line">## Main prompt</span><br><span class="line">build_prompt() &#123;</span><br><span class="line">  RETVAL=$?</span><br><span class="line">  prompt_status</span><br><span class="line">  prompt_virtualenv</span><br><span class="line">  prompt_aws</span><br><span class="line">  prompt_context</span><br><span class="line">  prompt_dir</span><br><span class="line">  prompt_git</span><br><span class="line">  prompt_bzr</span><br><span class="line">  prompt_hg</span><br><span class="line">  prompt_newline // 이 부분을 추가. 꼭 순서 지켜서.</span><br><span class="line">  prompt_end</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">PROMPT=&#x27;%&#123;%f%b%k%&#125;$(build_prompt) &#x27;</span><br><span class="line"></span><br><span class="line">prompt_newline() &#123;</span><br><span class="line">  if [[ -n $CURRENT_BG ]]; then</span><br><span class="line">    echo -n &quot;%&#123;%k%F&#123;$CURRENT_BG&#125;%&#125;$SEGMENT_SEPARATOR</span><br><span class="line">%&#123;%k%F&#123;blue&#125;%&#125;$SEGMENT_SEPARATOR&quot;</span><br><span class="line">  else</span><br><span class="line">    echo -n &quot;%&#123;%k%&#125;&quot;</span><br><span class="line">  fi</span><br><span class="line"></span><br><span class="line">  echo -n &quot;%&#123;%f%&#125;&quot;</span><br><span class="line">  CURRENT_BG=&#x27;&#x27;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <h3 id="vscode-에-hack-폰트-지정"><a href="#vscode-에-hack-폰트-지정" class="headerlink" title="vscode 에 hack 폰트 지정"></a>vscode 에 hack 폰트 지정</h3><p>기본 순정 터미널을 설정했기 때문에 vscode에서 별다른 것 해주지 않아도 알아서 변경사항이 반영된다. 새로 설치한 font만 추가 지정해주면 끝.</p>
-<img src="/devnote/2023/10/09/iTerm2-%EC%97%86%EC%9D%B4-%EB%A7%A5-%EA%B8%B0%EB%B3%B8-%ED%84%B0%EB%AF%B8%EB%84%90-%EA%BE%B8%EB%AF%B8%EA%B8%B0/vscode_setting.png" class="">
+<img src="/devnote/2023/10/09/iTerm2-%EC%97%86%EC%9D%B4-%EB%A7%A5-%EA%B8%B0%EB%B3%B8-%ED%84%B0%EB%AF%B8%EB%84%90-%EA%BE%B8%EB%AF%B8%EA%B8%B0/vscode_setting.png" class="" width="378" height="112" loading="lazy" decoding="async">
 
-<img src="/devnote/2023/10/09/iTerm2-%EC%97%86%EC%9D%B4-%EB%A7%A5-%EA%B8%B0%EB%B3%B8-%ED%84%B0%EB%AF%B8%EB%84%90-%EA%BE%B8%EB%AF%B8%EA%B8%B0/vscode.png" class="">
+<img src="/devnote/2023/10/09/iTerm2-%EC%97%86%EC%9D%B4-%EB%A7%A5-%EA%B8%B0%EB%B3%B8-%ED%84%B0%EB%AF%B8%EB%84%90-%EA%BE%B8%EB%AF%B8%EA%B8%B0/vscode.png" class="" width="1132" height="518" loading="lazy" decoding="async">
 
     </div>
 
