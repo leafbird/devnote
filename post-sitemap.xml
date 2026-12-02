@@ -166,6 +166,15 @@
     </url>
 
     <url>
+        <loc>https://leafbird.github.io/devnote/2024/05/02/hexo%EC%97%90-PR%EC%9D%84-%EB%B3%B4%EB%83%88%EC%8A%B5%EB%8B%88%EB%8B%A4/</loc>
+        <lastmod>2026-10-07T21:20:30.205Z</lastmod>
+        <changefreq>always</changefreq>
+        <priority>1</priority>
+    
+    
+    </url>
+
+    <url>
         <loc>https://leafbird.github.io/devnote/2024/10/01/C-in-%ED%82%A4%EC%9B%8C%EB%93%9C-%EC%A0%95%EB%A6%AC/</loc>
         <lastmod>2026-10-07T21:20:30.205Z</lastmod>
         <changefreq>always</changefreq>
@@ -184,15 +193,6 @@
     </url>
 
     <url>
-        <loc>https://leafbird.github.io/devnote/2024/05/02/hexo%EC%97%90-PR%EC%9D%84-%EB%B3%B4%EB%83%88%EC%8A%B5%EB%8B%88%EB%8B%A4/</loc>
-        <lastmod>2026-10-07T21:20:30.205Z</lastmod>
-        <changefreq>always</changefreq>
-        <priority>1</priority>
-    
-    
-    </url>
-
-    <url>
         <loc>https://leafbird.github.io/devnote/2014/09/12/claenup-cpp-project-1st/</loc>
         <lastmod>2026-10-07T21:20:30.203Z</lastmod>
         <changefreq>always</changefreq>
@@ -202,7 +202,7 @@
     </url>
 
     <url>
-        <loc>https://leafbird.github.io/devnote/2014/09/30/cleanup-cpp-project-3rd/</loc>
+        <loc>https://leafbird.github.io/devnote/2014/09/17/cleanup-cpp-project-2nd/</loc>
         <lastmod>2026-10-07T21:20:30.203Z</lastmod>
         <changefreq>always</changefreq>
         <priority>1</priority>
@@ -211,7 +211,7 @@
     </url>
 
     <url>
-        <loc>https://leafbird.github.io/devnote/2014/09/17/cleanup-cpp-project-2nd/</loc>
+        <loc>https://leafbird.github.io/devnote/2014/09/30/cleanup-cpp-project-3rd/</loc>
         <lastmod>2026-10-07T21:20:30.203Z</lastmod>
         <changefreq>always</changefreq>
         <priority>1</priority>
@@ -238,24 +238,6 @@
     </url>
 
     <url>
-        <loc>https://leafbird.github.io/devnote/2013/12/30/octopress-on-windows/</loc>
-        <lastmod>2026-10-07T21:20:30.202Z</lastmod>
-        <changefreq>always</changefreq>
-        <priority>1</priority>
-    
-    
-    </url>
-
-    <url>
-        <loc>https://leafbird.github.io/devnote/2014/07/19/google-c-plus-plus-style-guide/</loc>
-        <lastmod>2026-10-07T21:20:30.202Z</lastmod>
-        <changefreq>always</changefreq>
-        <priority>1</priority>
-    
-    
-    </url>
-
-    <url>
         <loc>https://leafbird.github.io/devnote/2014/07/14/move-to-octopress/</loc>
         <lastmod>2026-10-07T21:20:30.202Z</lastmod>
         <changefreq>always</changefreq>
@@ -275,6 +257,24 @@
 
     <url>
         <loc>https://leafbird.github.io/devnote/2014/08/19/yoda-notation/</loc>
+        <lastmod>2026-10-07T21:20:30.202Z</lastmod>
+        <changefreq>always</changefreq>
+        <priority>1</priority>
+    
+    
+    </url>
+
+    <url>
+        <loc>https://leafbird.github.io/devnote/2014/07/19/google-c-plus-plus-style-guide/</loc>
+        <lastmod>2026-10-07T21:20:30.202Z</lastmod>
+        <changefreq>always</changefreq>
+        <priority>1</priority>
+    
+    
+    </url>
+
+    <url>
+        <loc>https://leafbird.github.io/devnote/2013/12/30/octopress-on-windows/</loc>
         <lastmod>2026-10-07T21:20:30.202Z</lastmod>
         <changefreq>always</changefreq>
         <priority>1</priority>
