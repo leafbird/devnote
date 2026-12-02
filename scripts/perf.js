@@ -8,6 +8,9 @@ const path = require('path');
 const ASYNC_CSS_HOSTS = ['cdn.jsdelivr.net/npm/@fortawesome/', 'fonts.googleapis.com/'];
 
 const rLink = /<link rel="stylesheet" href="([^"]+)"([^>]*)>/g;
+// gtag.js is 168KB and, even with async, splits a slow phone's bandwidth with the LCP image. Fetch it after load;
+// NexT's google-analytics.js already queues the config call in dataLayer, so the pageview is still sent.
+const rGtag = /<script async src="(https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=[^"]+)"><\/script>/g;
 const rImg = /<img\b([^>]*)>/g;
 const rSrc = /\ssrc="([^"]+)"/;
 
@@ -87,7 +90,7 @@ hexo.extend.filter.register('before_generate', () => {
 hexo.extend.filter.register('before_exit', () => {
   if (stats.pages === 0) return;
   if (stats.blockingPages > 0) {
-    hexo.log.warn(`perf.js: ${stats.blockingPages} pages still load icon/font CSS render-blocking. Theme markup changed?`);
+    hexo.log.warn(`perf.js: ${stats.blockingPages} pages still load icon/font CSS or gtag.js early. Theme markup changed?`);
   }
   if (stats.sizedImages === 0 && hexo.model('PostAsset').length > 0) {
     hexo.log.warn('perf.js: no <img> got width/height. Theme or asset_img markup changed?');
@@ -100,6 +103,9 @@ hexo.extend.filter.register('after_render:html', html => {
     if (!ASYNC_CSS_HOSTS.some(host => href.includes(host))) return tag;
     return `<link rel="stylesheet" href="${href}"${rest} media="print" onload="this.media='all'"><noscript>${tag}</noscript>`;
   });
+
+  out = out.replace(rGtag, (tag, src) => '<script>addEventListener(\'load\',function(){var s=document.createElement(\'script\');'
+    + `s.async=true;s.src='${src}';document.head.appendChild(s)})</script>`);
 
   // Width and height let the browser reserve the box before the image arrives, so later content does not shift.
   // Only the first image loads eagerly: on a slow phone the rest would split the bandwidth with the LCP image.
@@ -117,7 +123,8 @@ hexo.extend.filter.register('after_render:html', html => {
   });
 
   const blocking = out.replace(/<noscript>[\s\S]*?<\/noscript>/g, '').match(/<link\b[^>]*>/g) || [];
-  if (blocking.some(tag => /stylesheet/.test(tag) && !/media=/.test(tag) && ASYNC_CSS_HOSTS.some(h => tag.includes(h)))) {
+  if (blocking.some(tag => /stylesheet/.test(tag) && !/media=/.test(tag) && ASYNC_CSS_HOSTS.some(h => tag.includes(h)))
+    || /<script[^>]*\ssrc="https:\/\/www\.googletagmanager\.com\/gtag\/js/.test(out)) {
     stats.blockingPages++;
   }
 
