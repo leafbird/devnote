@@ -85,7 +85,7 @@ meta_generator: true
 date_format: YYYY-MM-DD
 time_format: HH:mm:ss
 ## updated_option supports 'mtime', 'date', 'empty'
-updated_option: 'mtime'
+updated_option: 'date'
 
 # Pagination
 ## Set per_page to 0 to disable pagination
@@ -105,11 +105,7 @@ theme: next
 
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment
-deploy:
-  type: git
-  repo: git@github.com:leafbird/devnote.git
-  branch: gh-pages
-  message: deploy to github pages.
+# Deployment runs only in GitHub Actions (.github/workflows/deploy.yml) on push to main.
 
 google_analytics: UA-52787243-1
 
